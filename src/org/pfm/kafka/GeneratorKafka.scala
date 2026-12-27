@@ -10,7 +10,7 @@ import java.sql.Timestamp
 
 object GeneratorKafka {
 
-  def main(args: Array[String]) {
+  def main(args: Array[String]): Unit = {
 
     // Static Values
     val myHostKafka = "localhost:9092"
@@ -60,7 +60,7 @@ object GeneratorKafka {
           Thread.sleep(pause.toLong);
         }
       } catch {
-        case ex: FileNotFoundException => println("File not found:" +myfileName )
+        case ex: FileNotFoundException => println("File not found: " + fileName)
                   bucleGo = false
         case ex: IOException => println("IOException reading file")
                   bucleGo = false
